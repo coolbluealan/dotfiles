@@ -146,22 +146,26 @@ function c
 end
 
 function pdf --wraps=zathura
-    set head (echo $argv | cut -f 1 -d '.')
-    if string match '*.pdf' $argv >/dev/null; and test -f $argv
-        zathura $argv &>/dev/null &
-        disown
-    else if test -f $head".pdf"
-        zathura $head".pdf" &>/dev/null &
-        disown
-    else if test -f "$argv""pdf"
-        zathura "$argv""pdf" &>/dev/null &
-        disown
-    else if test -f "$argv.pdf"
-        zathura "$argv.pdf" &>/dev/null &
-        disown
-    else
-        echo "Cannot find suitable file."
-        return 1
+    for arg in $argv
+        set head (string replace -r '\.[^.]*$' '' -- "$arg")
+        set file ""
+
+        if string match -q '*.pdf' -- $arg; and test -f "$arg"
+            set file "$arg"
+        else if test -f "$head.pdf"
+            set file "$head.pdf"
+        else if test -f "$arg"pdf
+            set file "$arg"pdf
+        else if test -f "$arg.pdf"
+            set file "$arg.pdf"
+        end
+
+        if test -n "$file"
+            zathura "$file" &>/dev/null &
+            disown
+        else
+            echo "Cannot find suitable file for: $arg" >&2
+        end
     end
 end
 
