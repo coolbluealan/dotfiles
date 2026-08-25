@@ -25,7 +25,6 @@ return {
       "vim",
       "vimdoc",
       "yaml",
-      "zathurarc",
     })
 
     vim.api.nvim_create_autocmd("FileType", {

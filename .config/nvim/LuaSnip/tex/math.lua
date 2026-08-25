@@ -70,6 +70,18 @@ return {
       i(2),
     })
   ),
+  -- MATRIX
+  s(
+    {
+      trig = "mat",
+      desc = "Inline matrix",
+      condition = in_mathzone,
+      show_condition = in_mathzone,
+    },
+    fmta([[\begin{bmatrix}<>\end{bmatrix}]], {
+      i(1),
+    })
+  ),
   -- SUM
   s(
     {
@@ -106,7 +118,7 @@ return {
       d(1, get_visual),
     })
   ),
-  -- BOXED
+  -- VOCAB
   s(
     {
       trig = "v",
