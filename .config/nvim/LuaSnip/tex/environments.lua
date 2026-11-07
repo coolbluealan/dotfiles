@@ -74,4 +74,41 @@ return {
       }
     )
   ),
+  -- ALIGN ENVIRONMENT
+  s(
+    {
+      trig = "al",
+      desc = "Align environment",
+      condition = line_begin,
+    },
+    fmta(
+      [[
+        \begin{align*}
+          <>
+        \end{align*}
+      ]],
+      {
+        d(1, get_visual),
+      }
+    )
+  ),
+  -- FIGURE ENVIRONMENT
+  s(
+    {
+      trig = "fig",
+      desc = "Figure environment",
+      condition = line_begin,
+    },
+    fmta(
+      [[
+        \begin{figure}[h]
+          \centering
+          \includegraphics[width=0.7\textwidth]{<>}
+        \end{figure}
+      ]],
+      {
+        d(1, get_visual),
+      }
+    )
+  ),
 }

@@ -3,22 +3,6 @@ local in_mathzone = helpers.in_mathzone
 local in_text = helpers.in_text
 
 return {
-  -- ANGLE
-  s(
-    {
-      trig = "(%A)gg",
-      wordTrig = false,
-      regTrig = true,
-      snippetType = "autosnippet",
-      desc = [[\angle]],
-      condition = in_mathzone,
-    },
-    fmta([[<>\angle ]], {
-      f(function(_, snip)
-        return snip.captures[1]
-      end),
-    })
-  ),
   -- DOTS
   s({
     trig = "..",

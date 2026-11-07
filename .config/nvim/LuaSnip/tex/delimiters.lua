@@ -11,7 +11,7 @@ return {
       condition = in_mathzone,
       show_condition = in_mathzone,
     },
-    fmta([[\langle <> \rangle]], {
+    fmta([[\langle<>\rangle]], {
       d(1, get_visual),
     })
   ),
@@ -23,7 +23,7 @@ return {
       condition = in_mathzone,
       show_condition = in_mathzone,
     },
-    fmta([[\left\{ <> \right\}]], {
+    fmta([[\left\{<>\right\}]], {
       d(1, get_visual),
     })
   ),
@@ -35,7 +35,7 @@ return {
       condition = in_mathzone,
       show_condition = in_mathzone,
     },
-    fmta([[\left( <> \right)]], {
+    fmta([[\left(<>\right)]], {
       d(1, get_visual),
     })
   ),
@@ -47,7 +47,7 @@ return {
       condition = in_mathzone,
       show_condition = in_mathzone,
     },
-    fmta([=[\left[ <> \right]]=], {
+    fmta([=[\left[<>\right]]=], {
       d(1, get_visual),
     })
   ),
@@ -70,6 +70,30 @@ return {
       desc = "Correct quotes",
     },
     fmta("``<>''", {
+      d(1, get_visual),
+    })
+  ),
+  -- BRA
+  s(
+    {
+      trig = "bra",
+      desc = "Bra",
+      condition = in_mathzone,
+      show_condition = in_mathzone,
+    },
+    fmta([[\langle<>|]], {
+      d(1, get_visual),
+    })
+  ),
+  -- KET
+  s(
+    {
+      trig = "ket",
+      desc = "Ket",
+      condition = in_mathzone,
+      show_condition = in_mathzone,
+    },
+    fmta([[|<>\rangle]], {
       d(1, get_visual),
     })
   ),

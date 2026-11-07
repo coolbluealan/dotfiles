@@ -1,6 +1,7 @@
 local helpers = require("personal.luasnip-helper-funcs")
 local get_visual = helpers.get_visual
 local in_mathzone = helpers.in_mathzone
+local autosnippet_after_non_alnum = helpers.autosnippet_after_non_alnum
 
 return {
   -- SUPERSCRIPT
@@ -28,22 +29,14 @@ return {
     })
   ),
   -- FRACTION
-  s(
-    {
-      trig = "(%A)ff",
-      wordTrig = false,
-      regTrig = true,
-      snippetType = "autosnippet",
-      desc = "Fraction",
-      condition = in_mathzone,
-    },
-    fmta([[<>\frac{<>}{<>}]], {
-      f(function(_, snip)
-        return snip.captures[1]
-      end),
+  autosnippet_after_non_alnum(
+    "ff",
+    "Fraction",
+    fmta([[\frac{<>}{<>}]], {
       d(1, get_visual),
       i(2),
-    })
+    }),
+    in_mathzone
   ),
   -- SQUARE ROOT
   s(
@@ -79,7 +72,19 @@ return {
       show_condition = in_mathzone,
     },
     fmta([[\begin{bmatrix}<>\end{bmatrix}]], {
-      i(1),
+      d(1, get_visual),
+    })
+  ),
+  -- CASES
+  s(
+    {
+      trig = "case",
+      desc = "Cases",
+      condition = in_mathzone,
+      show_condition = in_mathzone,
+    },
+    fmta([[\begin{cases}<>\end{cases}]], {
+      d(1, get_visual),
     })
   ),
   -- SUM
