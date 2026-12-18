@@ -36,6 +36,7 @@ alias pclip="xclip -selection clipboard"
 
 export EDITOR='nvim'
 export GPG_TTY=(tty)
+export PATH="$HOME/.local/bin:$PATH"
 export PYTHONPATH="$PYTHONPATH:$HOME/Desktop/:$HOME/dotfiles/py-scripts/"
 export VIRTUAL_ENV_DISABLE_PROMPT=1
 export fish_prompt_pwd_dir_length=3
@@ -165,6 +166,7 @@ function pdf --wraps=zathura
             disown
         else
             echo "Cannot find suitable file for: $arg" >&2
+            return 1
         end
     end
 end
