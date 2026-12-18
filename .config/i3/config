@@ -149,17 +149,6 @@ mode "nudge" {
 bindsym $mod+n exec --no-startup-id $i3/reminder-nudge.sh, mode "nudge"
 # }}}
 
-# clipboard {{{
-mode "clipboard" {
-  bindsym p exec --no-startup-id sleep 0.2 && xdotool type "$(xclip -o -selection primary)", mode "default"
-  bindsym s exec --no-startup-id sleep 0.2 && xdotool type "$(xclip -o -selection secondary)", mode "default"
-  bindsym v exec --no-startup-id sleep 0.2 && xdotool type "$(xclip -o -selection clipboard)", mode "default"
-  bindsym Return mode "default"
-  bindsym Escape mode "default"
-}
-bindsym $mod+p mode "clipboard"
-# }}}
-
 # power mode {{{
 mode "power" {
   bindsym e exit
@@ -205,5 +194,19 @@ bindsym $mod+space exec --no-startup-id $i3/reminder-exec.sh, mode "exec"
 # }}}
 
 exec_always --no-startup-id $HOME/.config/polybar/launch.sh
+
+# multi-monitor {{{
+workspace 1 output HDMI-1
+workspace 2 output HDMI-1
+workspace 3 output HDMI-1
+workspace 4 output HDMI-1
+workspace 5 output HDMI-1
+workspace 6 output HDMI-1
+workspace 7 output HDMI-1
+
+workspace 8 output eDP-1
+workspace 9 output eDP-1
+workspace 0 output eDP-1
+# }}}
 
 # vim: ft=i3config foldmethod=marker
