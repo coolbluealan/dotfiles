@@ -2,6 +2,17 @@ return {
   "stevearc/conform.nvim",
   config = function()
     local conform = require("conform")
+    local function web_formatters(bufnr)
+      if require("personal.biome").available(bufnr) then
+        return { "biome-check" }
+      end
+      return { "prettier", "eslint_d" }
+    end
+    conform.formatters.lean4 = {
+      command = "lake",
+      args = { "env", "lean", "--fmt", "$FILENAME" },
+      stdin = false,
+    }
     conform.formatters.shfmt = {
       prepend_args = { "--indent", 2, "--case-indent", "--simplify" },
     }
@@ -19,18 +30,19 @@ return {
         haskell = { "ormolu" },
         html = { "prettier" },
         htmldjango = { "djlint" },
-        javascript = { "prettier", "eslint_d" },
+        javascript = web_formatters,
         json = { "prettier" },
+        lean = { "lean4" },
         lua = { "stylua" },
-        markdown = { "prettier" },
+        markdown = { "rumdl" },
         python = { "ruff_fix", "ruff_format" },
         rust = { "rustfmt" },
         scss = { "prettier" },
         sh = { "shfmt" },
         sql = { "sqlfluff" },
         tex = { "latexindent" },
-        typescript = { "prettier", "eslint_d" },
-        typescriptreact = { "prettier", "eslint_d" },
+        typescript = web_formatters,
+        typescriptreact = web_formatters,
         yaml = { "prettier" },
         ["*"] = { "trim_newlines", "trim_whitespace" },
       },

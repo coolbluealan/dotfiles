@@ -4,8 +4,6 @@ return {
   config = function()
     -- Mappings
     vim.cmd([[
-      " Expand: Moved to cmp config
-      " imap <silent><expr> <Tab> luasnip#expandable() ? '<Plug>luasnip-expand-snippet' : '<Tab>'
       " Jump forward
       imap <silent><expr> jk luasnip#jumpable(1) ? '<Plug>luasnip-jump-next' : 'jk'
       smap <silent><expr> jk luasnip#jumpable(1) ? '<Plug>luasnip-jump-next' : 'jk'

@@ -4,6 +4,7 @@ return {
   build = ":TSUpdate",
   config = function()
     require("nvim-treesitter").install({
+      "asm",
       "bash",
       "c",
       "c_sharp",

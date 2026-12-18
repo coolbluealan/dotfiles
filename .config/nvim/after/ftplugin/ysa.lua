@@ -1,3 +1,4 @@
+vim.opt.commentstring = "# %s"
 -- ysa -> asy compile and open viewer
 vim.keymap.set("n", "<Leader>v", "<Cmd>update<CR><Cmd>silent !ysa -p % | asy -V - &<CR>", { buffer = true })
 -- ysa -> asy compile

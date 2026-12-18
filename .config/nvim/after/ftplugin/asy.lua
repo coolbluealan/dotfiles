@@ -1,3 +1,4 @@
+vim.opt.commentstring = "// %s"
 -- asy compile and open viewer
 vim.keymap.set("n", "<Leader>v", "<Cmd>update<CR><Cmd>silent !asy -V -f pdf % &<CR>", { buffer = true })
 -- asy compile
