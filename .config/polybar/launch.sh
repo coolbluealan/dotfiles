@@ -6,4 +6,4 @@ polybar-msg cmd quit
 # Launch bar
 LOG=/tmp/polybar.log
 echo "---" >>$LOG
-polybar --reload &>>$LOG
+polybar --reload &>>$LOG &
